@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMB Agentic Workspace Generator</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* Apple-meets-Airbnb Glassmorphism Styles */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-[#f5f5f7] via-[#f0f2f5] to-[#e8ebf0] min-h-screen font-sans text-[#1d1d1f] antialiased selection:bg-blue-500/20">
+
+    <!-- Header Section -->
+    <header class="max-w-6xl mx-auto px-6 pt-12 pb-6 flex justify-between items-center">
+        <div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-blue-600 bg-blue-50 px-3 py-1 rounded-full">CLEPT Framework v1.0</span>
+            <h1 class="text-3xl font-bold tracking-tight mt-2 text-[#1d1d1f]">Agentic Fleet Planner</h1>
+            <p class="text-sm text-[#86868b] mt-1">Zero-overhead, high-leverage context architecting for SMBs.</p>
+        </div>
+        <div class="text-right hidden sm:block">
+            <span class="text-xs font-mono bg-white/60 px-3 py-2 rounded-xl border border-black/5 shadow-xs">Infrastructure Cost: $0.00</span>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Container -->
+    <main class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 pb-24">
+        
+        <!-- Left Column: Input Form (5 Cols) -->
+        <section class="lg:col-span-5 flex flex-col gap-6">
+            <div class="glass-panel p-6 rounded-3xl shadow-xl shadow-black/2">
+                <h2 class="text-lg font-semibold mb-4 tracking-tight">Step 1: Core Target Definition</h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-[#86868b] mb-1.5 uppercase tracking-wider">Business Domain / Industry</label>
+                        <select id="bizDomain" class="w-full bg-white/80 border border-black/10 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all">
+                            <option value="ecom">E-Commerce & Digital Products</option>
+                            <option value="smb_services">Local SMB Professional Services</option>
+                            <option value="cyber_ops">Micro-Cybersec & Context Ops</option>
+                            <option value="saas_living">Living/Ephemeral SaaS Engine</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-[#86868b] mb-1.5 uppercase tracking-wider">Core Constraint or Target</label>
+                        <input type="text" id="bizGoal" placeholder="e.g., Automate client onboarding with zero data friction" class="w-full bg-white/80 border border-black/10 rounded-xl px-3.5 py-2.5 text-sm placeholder:text-[#86868b]/60 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-[#86868b] mb-1.5 uppercase tracking-wider">Primary Fleet Focus</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="glass-card p-3 rounded-xl flex items-center gap-2.5 cursor-pointer text-sm">
+                                <input type="radio" name="fleetFocus" value="productivity" checked class="text-blue-600 focus:ring-0">
+                                <span>Productivity [P]</span>
+                            </label>
+                            <label class="glass-card p-3 rounded-xl flex items-center gap-2.5 cursor-pointer text-sm">
+                                <input type="radio" name="fleetFocus" value="enterprise" class="text-blue-600 focus:ring-0">
+                                <span>Enterprise [E]</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button onclick="generateWorkspace()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm rounded-xl py-3 mt-2 shadow-lg shadow-blue-600/10 active:scale-[0.99] transition-all cursor-pointer">
+                        Synthesize Agent Fleet Payload
+                    </button>
+                </div>
+            </div>
+
+            <!-- Context Status Widget -->
+            <div class="glass-panel p-5 rounded-3xl flex items-center justify-between shadow-xs">
+                <div class="flex items-center gap-3">
+                    <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
+                    <div>
+                        <h4 class="text-xs font-semibold text-[#1d1d1f]">Inverted Intelligence Engine</h4>
+                        <p class="text-[11px] text-[#86868b]">Dynamic token compression ready</p>
+                    </div>
+                </div>
+                <span class="text-[11px] font-mono text-[#86868b] bg-black/5 px-2 py-1 rounded-md">iPad Native</span>
+            </div>
+        </section>
+
+        <!-- Right Column: Interactive Workspace & Code Output (7 Cols) -->
+        <section class="lg:col-span-7 flex flex-col gap-6">
+            
+            <!-- Dynamic Agent Blocks Visualization -->
+            <div class="glass-panel p-6 rounded-3xl shadow-xl shadow-black/2 min-h-[220px]">
+                <h3 class="text-xs font-semibold text-[#86868b] uppercase tracking-wider mb-4">Autonomous Fleet Matrix</h3>
+                <div id="fleetVisualizer" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Default State Message -->
+                    <div class="col-span-2 flex flex-col items-center justify-center py-12 text-[#86868b] text-sm text-center">
+                        <svg class="w-8 h-8 mb-2 stroke-current opacity-40" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.678 48.678 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3l-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 003.7 3.7 48.656 48.656 0 007.324 0 4.006 4.006 0 003.7-3.7c.017-.22.032-.441.046-.662M3.5 12l-3 3m3-3l3 3M12 3v18M3 12h18"/></svg>
+                        Select configuration targets to manifest agentic fleet modules.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Structured JSON System Prompt Output -->
+            <div class="glass-panel p-6 rounded-3xl shadow-xl shadow-black/2 flex-1 flex flex-col">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="text-xs font-semibold text-[#86868b] uppercase tracking-wider">Validated Prompt Payload (JSON)</h3>
+                    <button onclick="copyPayload()" class="text-xs text-blue-600 font-medium hover:underline bg-blue-50 px-2.5 py-1 rounded-md active:scale-95 transition-all cursor-pointer">Copy Prompt</button>
+                </div>
+                <div class="relative flex-1 min-h-[250px]">
+                    <textarea id="jsonOutput" readonly class="absolute inset-0 w-full h-full font-mono text-[11px] bg-black/[0.02] border border-black/5 p-4 rounded-2xl resize-none focus:outline-none text-[#1d1d1f] leading-relaxed"></textarea>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Client-Side Vanilla JS Logic -->
+    <script>
+        // Data engine for autonomous agents matching 2026 foundation model trends
+        const agentBlueprints = {
+            ecom: [
+                { name: "Context Ingestion Sentinel", role: "Trims data residency parameters to clear token overhead." },
+                { name: "Autonomous Arbitrage Node", role: "Tracks micro-SaaS pricing shifts to protect margins." }
+            ],
+            smb_services: [
+                { name: "Frictionless Workflow Dispatcher", role: "Always-on cloud agent executing multi-step SMB onboarding tasks." },
+                { name: "Living Software Synthesis Module", role: "Generates ephemeral client dashboard variations on demand." }
+            ],
+            cyber_ops: [
+                { name: "Mythos Cybersecurity Evaluator", role: "Scans data layers against open autonomous defense profiles." },
+                { name: "Zero-Cost Threat Wrapper", role: "Protects key-exchange points for unmanaged iPad edge deployments." }
+            ],
+            saas_living: [
+                { name: "Dynamic API Interface Broker", role: "Flattens standard mid-tier applications into direct agent utilities." },
+                { name: "Ephemeral Resource Sweeper", role: "Auto-terminates active cloud instances to ensure strict $0 overhead." }
+            ]
+        };
+
+        function generateWorkspace() {
+            const domain = document.getElementById('bizDomain').value;
+            const goal = document.getElementById('bizGoal').value || "Optimize enterprise delivery pipelines.";
+            const focus = document.querySelector('radio[name="fleetFocus"]:checked')?.value || "productivity";
+            
+            const selectedAgents = agentBlueprints[domain];
+            const visualizer = document.getElementById('fleetVisualizer');
+            
+            // Clear default state
+            visualizer.innerHTML = '';
+            
+            // Render interactive UI agent blocks
+            selectedAgents.forEach((agent, i) => {
+                visualizer.innerHTML += `
+                    <div class="glass-card p-4 rounded-2xl shadow-xs border-l-4 ${i === 0 ? 'border-l-blue-500' : 'border-l-purple-500'}">
+                        <div class="flex items-center justify-between mb-1">
+                            <h4 class="text-xs font-bold text-[#1d1d1f] tracking-tight">${agent.name}</h4>
+                            <span class="text-[9px] font-mono font-semibold bg-black/5 px-1.5 py-0.5 rounded-sm uppercase text-[#86868b]">Active</span>
+                        </div>
+                        <p class="text-[11px] text-[#86868b] leading-normal">${agent.role}</p>
+                    </div>
+                `;
+            });
+
+            // Build clean system validation JSON block for context reuse
+            const systemPayload = {
+                "system_protocol": "IGGYM_FLEET_CORE",
+                "framework_alignment": "CLEPT",
+                "parameters": {
+                    "domain": domain,
+                    "target_milestone": goal,
+                    "strategic_metric_focus": focus.toUpperCase(),
+                    "infrastructure_budget": "0.00_USD"
+                },
+                "fleet_architecture": {
+                    "agents": selectedAgents.map(a => ({ "identity": a.name, "execution_mandate": a.role })),
+                    "runtime_constraints": [
+                        "Single-file vanilla deployment priority",
+                        "Zero compiled dependencies",
+                        "Maximize token efficiency and semantic layout clarity"
+                    ]
+                }
+            };
+
+            // Inject formatted string into output module
+            document.getElementById('jsonOutput').value = JSON.stringify(systemPayload, null, 4);
+        }
+
+        function copyPayload() {
+            const textEl = document.getElementById('jsonOutput');
+            if(!textEl.value) return;
+            textEl.select();
+            document.execCommand('copy');
+            
+            // Smooth micro-interaction toast simulation
+            const btn = event.target;
+            const nativeText = btn.innerText;
+            btn.innerText = "Copied ✓";
+            btn.style.color = "#10b981";
+            setTimeout(() => {
+                btn.innerText = nativeText;
+                btn.style.color = "";
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
